@@ -4,37 +4,35 @@ using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour {
 
-	public bool facingRight = true;
-	public float moveDirection;
-	
-	
-	// Use this for initialization
-	void Start () {
-		
-	
-	}
-	
-	// Update is called once per frame
-    
-	void Update () {
-		moveDirection = Input.GetAxis ("Horizontal");
+    public float maxSpeed = 6.0f;
+    public bool facingRight = true;
+    public float moveDirection;
+    private Rigidbody rigidbody;
 
-		
-	}
+    // Use this for initialization
+    void Start () {
+        rigidbody = GetComponent<Rigidbody>();
+    }
 
-	void FixedUpdate () {
-		if (moveDirection > 0.0f && !facingRight) {
-			Flip ();
-		} else if (moveDirection < 0.0f && facingRight) {
-			Flip ();
-		}
+    // Update is called once per frame
+    void Update () {
+        moveDirection = Input.GetAxis("Horizontal");
+    }
 
-	}
-    
-	void Flip() {
-		facingRight = !facingRight;
-		transform.Rotate (Vector3.up, 180.0f, Space.World);
-	}
+    void FixedUpdate () {
+        // Movimiento horizontal
+        rigidbody.velocity = new Vector2(moveDirection * maxSpeed, rigidbody.velocity.y);
 
+        // Girar personaje si cambia de dirección
+        if (moveDirection > 0.0f && !facingRight) {
+            Flip();
+        } else if (moveDirection < 0.0f && facingRight) {
+            Flip();
+        }
+    }
 
+    void Flip() {
+        facingRight = !facingRight;
+        transform.Rotate(Vector3.up, 180.0f, Space.World);
+    }
 }
